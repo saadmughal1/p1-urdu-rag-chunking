@@ -24,8 +24,7 @@ kaggle/*.zip
 kaggle/upload/dataset/*.zip
 
 # LaTeX build output and generated arXiv copy
-arxiv/
-arxiv_upload.zip
+publications/arxiv/source/
 paper/*.pdf
 paper/*.aux
 paper/*.log
