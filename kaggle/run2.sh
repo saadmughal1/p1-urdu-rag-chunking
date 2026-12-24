@@ -2,6 +2,8 @@
 # Second Kaggle run: per-question dumps, English-splitter ablation, 3 more LLMs, LLM-as-judge.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# in a fresh clone the chosen settings live in results/final; copy them where the scripts expect them
+mkdir -p results && cp -n results/final/best_*.json results/final/ablation_*.json results/ 2>/dev/null || true
 # pin stable versions: newest transformers pulls Hub "kernels" that crashed on Kaggle's GPU in run 1
 pip install -q "transformers==4.57.1" "sentence-transformers==5.1.2" accelerate scikit-learn
 python -c "import transformers, sentence_transformers; print('versions', transformers.__version__, sentence_transformers.__version__)"

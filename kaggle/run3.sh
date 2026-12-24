@@ -2,6 +2,8 @@
 # Third Kaggle run: redo Phi-3.5 and Mistral-7B generation (run 2 ran out of GPU memory), then judge them.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# in a fresh clone the chosen settings live in results/final; copy them where the scripts expect them
+mkdir -p results && cp -n results/final/best_*.json results/final/ablation_*.json results/ 2>/dev/null || true
 pip install -q "transformers==4.57.1" "sentence-transformers==5.1.2" accelerate scikit-learn
 python -c "import transformers, sentence_transformers; print('versions', transformers.__version__, sentence_transformers.__version__)"
 export PYTHONWARNINGS=ignore TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
