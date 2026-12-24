@@ -39,7 +39,7 @@ def best_by_family(test_rows, best_cfgs):
 
 
 # ---------- Table 1: retrieval (budget-matched hit@200w, plus base-paper ev_f1@5) ----------
-lines = [r"\begin{table*}[t]\centering\small\resizebox{\textwidth}{!}{", r"\begin{tabular}{l ccc c | ccc}", r"\toprule",
+lines = [r"\begin{table*}[t]\centering\small{", r"\begin{tabular}{l ccc c | ccc}", r"\toprule",
          r" & \multicolumn{4}{c|}{Evidence Hit@200 words (\%) $\uparrow$} & \multicolumn{3}{c}{Evidence F1@5 (\%), base-paper metric} \\",
          r"Embedding model & Fixed & Breakpoint & Clustering & Fixed-3 (default) & Fixed & Breakpoint & Clustering \\", r"\midrule"]
 summary = {}
@@ -67,7 +67,7 @@ lines += [r"\bottomrule", r"\end{tabular}}",
 (OUT / "tab_retrieval.tex").write_text("\n".join(lines))
 
 # ---------- Table: chosen settings ----------
-lines = [r"\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{", r"\begin{tabular}{lccc}", r"\toprule",
+lines = [r"\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}{", r"\begin{tabular}{lccc}", r"\toprule",
          r"Model & Fixed & Breakpoint & Clustering \\", r"\midrule"]
 for key, label in MODELS:
     if key in summary:
@@ -87,11 +87,18 @@ for p in [R / "judge_summary.jsonl", R / "judge_qwen25" / "summary_qwen25.jsonl"
 ORDER = ["Qwen2.5-7B", "Qwen2.5-3B", "Qwen3-4B", "Phi-3.5", "Mistral"]
 gen_files = sorted(R.glob("gen_*_B400.jsonl"),
                    key=lambda f: next((i for i, o in enumerate(ORDER) if o in f.name), len(ORDER)))
-conds = [("none", "No retrieval"), ("fixed(size=2,overlap=0)", "Fixed (best)"),
-         ("breakpoint(kind=percentile,value=50)", "Breakpoint (best)"),
-         ("clustering(lam=0.75,max_size=3)", "Clustering (best)"), ("fixed(size=3,overlap=0)", "Fixed-3 (default)"),
-         ("oracle", "Gold paragraph")]
+conds = [("none", "None"), ("fixed(size=2,overlap=0)", "Fixed"),
+         ("breakpoint(kind=percentile,value=50)", "Breakpoint"),
+         ("clustering(lam=0.75,max_size=3)", "Clustering"), ("fixed(size=3,overlap=0)", "Fixed-3"),
+         ("oracle", "Gold")]
 llm_rows = []
+
+
+def nice(m):
+    return (m.replace("-Instruct-2507", "").replace("-Instruct-v0.3", "-v0.3").replace("-Instruct", "")
+             .replace("-instruct", ""))
+
+
 for f in gen_files:
     g = {r["condition"]: r for r in rows(f)}
     if "oracle" not in g:
@@ -102,19 +109,21 @@ for f in gen_files:
 judges = sorted(judge)
 if llm_rows:
     head = "LLM & Metric & " + " & ".join(c[1] for c in conds) + r" \\"
-    lines = [r"\begin{table*}[t]\centering\small\resizebox{\textwidth}{!}{", r"\begin{tabular}{ll" + "c" * len(conds) + "}", r"\toprule", head,
+    lines = [r"\begin{table*}[t]\centering\small\setlength{\tabcolsep}{5pt}{", r"\begin{tabular}{ll" + "c" * len(conds) + "}", r"\toprule", head,
              r"\midrule"]
     for llm, name, g in llm_rows:
-        lines.append(f"{llm} & token F1 & " + " & ".join("%.1f" % g[c]["f1"] if c in g else "--" for c, _ in conds) + r" \\")
+        lines.append(f"{nice(llm)} & token F1 & " + " & ".join("%.1f" % g[c]["f1"] if c in g else "--" for c, _ in conds) + r" \\")
         for j in judges:
             vals = [judge[j].get((name + "_B400", c)) for c, _ in conds]
             if any(vals):
-                jl = j.split("/")[-1].replace("-Instruct", "")
+                jl = nice(j.split("/")[-1])
                 lines.append(f" & judge ({jl}) & " + " & ".join("%.1f" % v["accuracy"] if v else "--" for v in vals) + r" \\")
         lines.append(r"\midrule")
     lines[-1] = r"\bottomrule"
     lines += [r"\end{tabular}}",
               r"\caption{Answer generation on 1,000 test questions with BGE-M3 retrieval and a 400-word context budget. "
+              r"Columns: no retrieval (None), the best setting of each chunker family, the default of three sentences "
+              r"(Fixed-3), and the gold paragraph (Gold). "
               r"Token F1 is SQuAD-style after Urdu normalisation; judge = share of answers an LLM judge rated equivalent "
               r"to the reference.}", r"\label{tab:generation}", r"\end{table*}"]
     (OUT / "tab_generation.tex").write_text("\n".join(lines))
