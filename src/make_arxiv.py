@@ -49,7 +49,9 @@ def main(src_dir, out_dir):
                        check=True, capture_output=True)
         f.unlink()
     # preamble: drop XeTeX-only lines, add pdflatex font setup + image macro
-    body = body.replace(r"\usepackage{fontspec}", "\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}")
+    body = re.sub(r"% FONTS-BEGIN.*?% FONTS-END\n",
+                  lambda m: "\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{times}\n"
+                            "\\usepackage{inconsolata}\n", body, flags=re.S)
     body = re.sub(r"\\newfontfamily\\urdufont.*\n", "", body)
     body = body.replace("\\TeXXeTstate=1\n", "")
     body = re.sub(r"\\newcommand\{\\ur\}.*\n",

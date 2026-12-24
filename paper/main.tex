@@ -2,15 +2,18 @@
 \documentclass[11pt]{article}
 % Anonymous review version by default; paper_named.tex defines \NAMED for arXiv / camera-ready.
 \ifdefined\NAMED\usepackage[final]{acl}\else\usepackage[review]{acl}\fi
-\usepackage{times}
 \usepackage{latexsym}
+% FONTS-BEGIN (XeTeX: Times and Inconsolata, as in the ACL template; make_arxiv.py swaps this block for pdfLaTeX)
 \usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.9]
+\setmonofont{Inconsolatazi4}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]
+% FONTS-END
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{xcolor}
-\usepackage{inconsolata}
 
 % Urdu script (right-to-left) for short inline examples
 \newfontfamily\urdufont[Script=Arabic,Scale=1.0]{Noto Naskh Arabic}
