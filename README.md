@@ -42,7 +42,7 @@ The second command should reproduce `results/final/minilm_test.jsonl`. The large
 | 3. Per-question dumps, splitter ablation, more LLMs, LLM judges | `kaggle/run2.sh`, `kaggle/run3.sh` | `results/rerun_*`, `results/abl_*`, `results/gen_*`, `results/judged_*` |
 | 4. Paper tables and significance tests | `python src/make_tables.py results/final paper/tables` | `paper/tables/*.tex`, `significance.json` |
 | 5. Paper PDF | `cd paper && tectonic main.tex` (XeTeX, for Urdu script) | `paper/main.pdf` |
-| 6. arXiv copy (pdfLaTeX, Urdu snippets as images) | `python src/make_arxiv.py paper arxiv` | `arxiv/` |
+| 6. Venue versions (arXiv: named, pdfLaTeX; FLoRes: anonymous) | `./make_publications.sh` | `publications/arxiv/`, `publications/flores2027/` |
 
 Model keys for `--model`: `minilm`, `e5-small`, `e5-base`, `e5-large`, `bge-m3`, `qwen3-0.6b` (see `src/embedders.py`).
 
