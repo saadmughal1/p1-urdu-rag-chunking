@@ -1,0 +1,6 @@
+{"condition": "none", "embed": "bge-m3", "llm": "Qwen/Qwen3-4B-Instruct-2507", "budget": 400, "n": 1000, "f1": 6.48, "em": 0.3, "contains": 2.0}
+{"condition": "oracle", "embed": "bge-m3", "llm": "Qwen/Qwen3-4B-Instruct-2507", "budget": 400, "n": 1000, "f1": 43.38, "em": 12.3, "contains": 38.0}
+{"condition": "fixed(size=2,overlap=0)", "embed": "bge-m3", "llm": "Qwen/Qwen3-4B-Instruct-2507", "budget": 400, "n": 1000, "f1": 36.8, "em": 11.7, "contains": 32.0}
+{"condition": "breakpoint(kind=percentile,value=50)", "embed": "bge-m3", "llm": "Qwen/Qwen3-4B-Instruct-2507", "budget": 400, "n": 1000, "f1": 35.42, "em": 10.4, "contains": 29.1}
+{"condition": "clustering(lam=0.75,max_size=3)", "embed": "bge-m3", "llm": "Qwen/Qwen3-4B-Instruct-2507", "budget": 400, "n": 1000, "f1": 35.46, "em": 10.5, "contains": 30.8}
+{"condition": "fixed(size=3,overlap=0)", "embed": "bge-m3", "llm": "Qwen/Qwen3-4B-Instruct-2507", "budget": 400, "n": 1000, "f1": 36.52, "em": 12.0, "contains": 31.6}

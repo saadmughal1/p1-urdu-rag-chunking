@@ -1,0 +1,29 @@
+\begin{table*}[t]\centering\small\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+LLM & Metric & No retrieval & Fixed (best) & Breakpoint (best) & Clustering (best) & Fixed-3 (default) & Gold paragraph \\
+\midrule
+Qwen2.5-7B-Instruct & token F1 & 4.6 & 37.0 & 36.1 & 36.4 & 37.5 & 44.8 \\
+ & judge (Qwen2.5-7B) & 3.9 & 40.8 & 40.1 & 40.7 & 42.1 & 50.0 \\
+ & judge (Qwen3-4B-2507) & 5.4 & 48.8 & 46.9 & 48.2 & 48.3 & 57.4 \\
+\midrule
+Qwen2.5-3B-Instruct & token F1 & 4.6 & 24.3 & 24.8 & 23.6 & 24.4 & 29.9 \\
+ & judge (Qwen2.5-7B) & 3.7 & 28.9 & 30.2 & 28.7 & 29.8 & 36.0 \\
+ & judge (Qwen3-4B-2507) & 1.9 & 32.9 & 36.0 & 32.9 & 33.8 & 43.2 \\
+\midrule
+Qwen3-4B-Instruct-2507 & token F1 & 6.5 & 36.8 & 35.4 & 35.5 & 36.5 & 43.4 \\
+ & judge (Qwen2.5-7B) & 5.7 & 44.5 & 42.0 & 45.1 & 44.1 & 55.9 \\
+ & judge (Qwen3-4B-2507) & 8.7 & 53.7 & 52.1 & 54.4 & 54.5 & 64.7 \\
+\midrule
+Phi-3.5-mini-instruct & token F1 & 3.6 & 14.5 & 14.2 & 14.4 & 16.4 & 23.7 \\
+ & judge (Qwen2.5-7B) & 1.6 & 12.2 & 11.7 & 11.8 & 13.1 & 21.3 \\
+ & judge (Qwen3-4B-2507) & 0.4 & 14.6 & 14.9 & 14.5 & 15.9 & 26.1 \\
+\midrule
+Mistral-7B-Instruct-v0.3 & token F1 & 3.3 & 11.0 & 11.0 & 11.6 & 10.7 & 14.2 \\
+ & judge (Qwen2.5-7B) & 2.9 & 18.0 & 17.0 & 18.3 & 15.9 & 21.7 \\
+ & judge (Qwen3-4B-2507) & 1.1 & 17.2 & 17.4 & 17.4 & 17.3 & 23.4 \\
+\bottomrule
+\end{tabular}}
+\caption{Answer generation on 1,000 test questions with BGE-M3 retrieval and a 400-word context budget. Token F1 is SQuAD-style after Urdu normalisation; judge = share of answers an LLM judge rated equivalent to the reference.}
+\label{tab:generation}
+\end{table*}

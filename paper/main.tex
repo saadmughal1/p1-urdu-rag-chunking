@@ -1,0 +1,137 @@
+% Compile with: tectonic main.tex   (XeTeX engine, needed for Urdu script)
+\documentclass[11pt]{article}
+% Anonymous review version by default; paper_named.tex defines \NAMED for arXiv / camera-ready.
+\ifdefined\NAMED\usepackage[final]{acl}\else\usepackage[review]{acl}\fi
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{inconsolata}
+
+% Urdu script (right-to-left) for short inline examples
+\newfontfamily\urdufont[Script=Arabic,Scale=1.0]{Noto Naskh Arabic}
+\TeXXeTstate=1
+\newcommand{\ur}[1]{{\urdufont\beginR #1\endR}}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+\title{Is Semantic Chunking Worth It for Urdu?\\
+Revisiting Chunking Strategies for Urdu Retrieval-Augmented Generation}
+
+\ifdefined\NAMED
+\author{Saad Mughal\\
+  Independent Researcher, Lahore, Pakistan\\
+  \texttt{saadmughal.dev@gmail.com}\\
+  ORCID: \href{https://orcid.org/0009-0003-2666-7663}{0009-0003-2666-7663}}
+\else
+\author{Anonymous submission}
+\fi
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chunking, the way documents are split before retrieval, is a basic design decision in retrieval-augmented generation (RAG). A recent English study found that costly semantic chunking rarely beats simple fixed-size chunking. Whether this holds for low-resource languages with different scripts and weaker embedding models is unknown. We replicate and extend this study for Urdu, a language spoken by over 70 million native speakers but absent from standard multilingual retrieval benchmarks. We build natural long Urdu documents from the UQA corpus, with sentence-level evidence labels for 11,116 questions, and compare fixed-size, breakpoint-based and clustering-based chunking across six multilingual embedding models and five open LLMs of at most 8B parameters. We also introduce a budget-matched retrieval metric, because the metric used in prior work can be gamed by very large chunks. Fixed-size chunking with two to three sentences wins for all six embedding models, by 2--5 points over the best semantic chunker (all differences significant). Semantic chunking roughly doubles indexing cost, and the choice of embedding model matters far more than the chunking method (up to 32 points). An English-style sentence splitter misses about 80\% of Urdu sentence boundaries and lowers retrieval by 21--25 points. We release code and data.
+\end{abstract}
+
+\section{Introduction}
+
+Retrieval-augmented generation (RAG) lets a language model answer questions from documents it was not trained on: documents are split into \emph{chunks}, the chunks are embedded, and the chunks most similar to a question are passed to the model \cite{lewis2020rag,gao2023ragsurvey}. How documents are chunked decides what can be retrieved. Practitioners are often advised to use \emph{semantic chunking}, which places chunk boundaries where the topic changes, instead of cutting every $N$ sentences. \citet{qu2025semantic} tested this advice systematically in English and found that the extra compute ``did not consistently justify'' itself: fixed-size chunking was as good or better on most tasks, and the embedding model mattered more than the chunker.
+
+It is not clear that this conclusion transfers to low-resource languages. Urdu is written right to left in a Perso-Arabic script, ends sentences with its own full stop (\ur{۔}, U+06D4), and is far less represented in the training data of embedding models. Urdu is also missing from widely used retrieval benchmarks such as BEIR \cite{thakur2021beir} and MIRACL \cite{zhang2023miracl}. Weaker sentence embeddings could make semantic boundary detection noisier, or, conversely, make careful chunking more important.
+
+We answer three questions:
+\begin{itemize}
+\item[\textbf{RQ1}] Is semantic chunking worth its cost for Urdu RAG, or does fixed-size chunking still win?
+\item[\textbf{RQ2}] How much do multilingual embedding models differ on Urdu retrieval, compared with the effect of chunking?
+\item[\textbf{RQ3}] Do Urdu-specific preprocessing choices, such as sentence splitting on the Urdu full stop (U+06D4), matter?
+\end{itemize}
+
+Our contributions are:
+(1) the first systematic study of chunking for Urdu RAG, covering 3 chunker families (34 settings), 6 multilingual embedding models and 5 open LLMs;
+(2) a test bed of \emph{natural} long Urdu documents rebuilt from UQA \cite{arif2024uqa}, with sentence-level evidence labels, replacing the randomly stitched documents of prior work;
+(3) a budget-matched evaluation metric that is fair across chunk sizes, together with evidence that the metric used in prior work rewards degenerate whole-document chunks;
+(4) practical recommendations for Urdu RAG, and open-source code and data.
+
+\section{Related Work}
+
+\paragraph{Chunking for RAG.}
+\citet{qu2025semantic} compared fixed-size, breakpoint-based and clustering-based chunking on English document retrieval, evidence retrieval and answer generation, and found that semantic chunking helps mainly on artificially stitched documents with high topic diversity. \citet{chunking2026strategies} evaluated 36 segmentation methods and their sensitivity to the embedding model. Language-specific studies exist for Turkish \cite{turkish2026chunking} and Arabic \cite{arabic2025rag}; the latter found sentence-aware chunking beneficial and multilingual embedders such as BGE-M3 strongest. We are not aware of any such study for Urdu.
+
+\paragraph{Urdu question answering and RAG.}
+UQA \cite{arif2024uqa} translates SQuAD~2.0 \cite{rajpurkar2018squad2} into Urdu while preserving answer spans. DR-RAG \cite{drrag2026urdu} addresses query--document mismatch in Urdu RAG by indexing generated question--answer pairs alongside overlapping chunks, but it does not isolate the effect of the chunking strategy.
+
+\paragraph{Multilingual embeddings and evaluation.}
+We evaluate distilled multilingual sentence encoders \cite{reimers2019sbert,reimers2020multilingual}, multilingual E5 \cite{wang2024me5}, BGE-M3 \cite{chen2024bgem3} and Qwen3-Embedding \cite{zhang2025qwen3emb}. For answer quality we complement token F1 with an LLM judge \cite{zheng2023judging}, because lexical metrics are unreliable for a morphologically rich, machine-translated language (\S\ref{sec:generation}).
+
+\section{Data: Natural Long Urdu Documents}
+\label{sec:data}
+
+\paragraph{Source.} UQA \cite{arif2024uqa} contains Urdu translations of SQuAD~2.0 paragraphs, questions and answers. SQuAD paragraphs come from Wikipedia articles, and UQA keeps the article title, the article index and the paragraph order.
+
+\paragraph{Natural documents.} \citet{qu2025semantic} built long documents by randomly concatenating short ones, and note that the resulting artificial topic diversity may make results unreliable. Instead, we rejoin the paragraphs of each article in their original order, which gives naturally coherent long documents. The test set contains all 35 articles of the UQA development split (6,519 sentences; 97--358 sentences per article, median 159). A separate tuning set of 30 randomly chosen training articles (seed 13; 5,667 sentences) is used only to choose chunker settings. Because SQuAD keeps only selected paragraphs of each article, these documents are near-natural rather than complete articles.
+
+\paragraph{One translation per paragraph.} UQA translates each question's paragraph independently, so the same paragraph exists in several slightly different translations (10,190 versions of 1,204 test paragraphs). For example, one version reads \ur{10 ویں اور 11 ویں صدیوں} (``10th and 11th centuries'', digits), and another \ur{دسویں اور گیارہویں صدیوں} (in words). We keep the most frequent translation of each paragraph. Answers that appear verbatim in it are mapped to sentences by character span (7,451 test questions). Otherwise, we locate the answer sentence in the question's own translation and align it to the chosen version by sentence position (3,359) or character-trigram similarity (306). This keeps 11,116 of the 11,169 answerable test questions (99.5\%) and 4,927 tuning questions. Unanswerable questions are not used.
+
+\paragraph{Sentence splitting.} We split sentences after the Urdu full stop \ur{۔} (U+06D4), the Arabic question mark \ur{؟} (U+061F), ``!'' and ``?'', and after ``.'' only when it is not part of a number. Fragments with fewer than three letters (for example citation residue such as ``[k]'') are attached to the previous sentence. An English-style splitter that ignores U+06D4 finds only 1,276 ``sentences'' in the test paragraphs instead of 6,519, missing about 80\% of boundaries. An AI-assisted check of 50 random boundaries found all of them correct. Of the 20 longest sentences, 19 were genuine (mostly lists of names, which are also single sentences in the English original), and one was corrupted source text with a phrase repeated about 100 times, a translation error in UQA.
+
+\section{Experimental Setup}
+
+\paragraph{Chunkers.} We implement the three families of \citet{qu2025semantic}, all operating on sentences:
+\textbf{Fixed-size} groups $N\in\{2,3,5,8,12\}$ consecutive sentences, optionally with a one-sentence overlap.
+\textbf{Breakpoint-based} starts a new chunk where the cosine distance between neighbouring sentence embeddings exceeds a threshold (percentile, standard-deviation, interquartile or gradient rules; 13 settings).
+\textbf{Clustering-based} performs single-linkage agglomerative clustering with distance $d=\lambda\, d_{\mathrm{pos}} + (1-\lambda)\, d_{\cos}$, a maximum chunk size of 3, 5 or 8 sentences and $\lambda\in\{0,0.25,0.5,0.75\}$ (12 settings), so chunks may be non-contiguous. In total there are 34 settings. Semantic chunkers use the same embedding model as retrieval.
+
+\paragraph{Embedding models.} paraphrase-multilingual-MiniLM-L12-v2 \cite{reimers2020multilingual}, multilingual-E5 small, base and large \cite{wang2024me5}, BGE-M3 \cite{chen2024bgem3} and Qwen3-Embedding-0.6B \cite{zhang2025qwen3emb}, all with their recommended query and passage prefixes. All chunks of all documents in a split form a single retrieval index.
+
+\paragraph{Metrics.} Following \citet{qu2025semantic}, we report document F1@$k$ and evidence F1@$k$. These metrics compare \emph{chunks}, so they favour large chunks: with MiniLM on 300 tuning questions, putting each whole document into a single chunk achieves the \emph{highest} evidence F1@5 (23.1) of all settings tried, although such a chunk is useless for an LLM with a limited context. We therefore introduce \textbf{Evidence Hit@$B$ words}: we read the retrieved chunks in rank order, without duplicate sentences, and count a hit if every evidence sentence ends within the first $B$ words. This fixes the amount of text an LLM would receive, so chunkers with different chunk sizes are compared on equal terms. We use $B=200$ as the main metric and also report $B\in\{100,400\}$.
+
+\paragraph{Protocol.} For each embedding model, all 34 settings are run on the tuning set. The best setting of each family (by Hit@200w), plus the common default of three sentences without overlap, is then evaluated once on the test set. Statistical significance is assessed with paired bootstrap resampling over questions (2,000 samples). Rerunning the test evaluation reproduced all scores exactly, except for Qwen3-Embedding, whose scores changed by at most 0.14 points because of GPU non-determinism.
+
+\paragraph{Answer generation.} For 1,000 random test questions, we retrieve with BGE-M3 and each selected chunker, truncate the context to 400 words, and prompt open instruction-tuned LLMs in Urdu to answer in a few words: Qwen2.5-7B and 3B \cite{qwen2024qwen25}, Qwen3-4B-Instruct-2507 \cite{yang2025qwen3}, Phi-3.5-mini \cite{abdin2024phi3} and Mistral-7B-v0.3 \cite{jiang2023mistral}, with greedy decoding and at most 32 new tokens. We also report two reference conditions: no retrieval, and the gold paragraph. We report SQuAD-style token F1 and exact match after Urdu punctuation normalisation. Because lexical metrics are unreliable for Urdu (\S\ref{sec:generation}), two LLM judges, Qwen2.5-7B-Instruct and Qwen3-4B-Instruct-2507, also decide for every answer whether it means the same as the reference (we compare the probabilities of ``YES'' and ``NO''). Retrieval experiments with MiniLM and mE5-small ran on a laptop CPU, and all others on a single free Kaggle T4 GPU.
+
+\section{Results}
+
+\input{tables/tab_retrieval.tex}
+
+\subsection{RQ1: Fixed-size chunking wins for Urdu}
+Table~\ref{tab:retrieval} shows that a small fixed-size chunker (two sentences, or three with a one-sentence overlap; Table~\ref{tab:settings}) is the best family for \emph{every} embedding model, by 2.2--5.0 points of Hit@200w over the best semantic chunker. The comparison with breakpoint chunking is especially clean: its selected threshold (50th percentile) produces exactly as many chunks as fixed two-sentence chunking (3,270, about 56 words each), so the two differ only in \emph{where} boundaries are placed. For the four models where two-sentence chunks were selected, placing boundaries at semantic shifts instead lowers Hit@200w by 4.1--7.1 points. Clustering, which may combine non-contiguous sentences (42--64\% of its chunks), is the stronger semantic family, but it still trails fixed-size chunking. All 18 differences between the best fixed-size setting and the other three test settings (2.2--7.1 points) are significant: their paired bootstrap 95\% confidence intervals exclude zero.
+
+Semantic chunking is also more expensive. Both semantic families must first encode every sentence, an extra pass over all 6,519 test sentences that takes 0.85--1.26 times as long as encoding the fixed-size chunks themselves, so the indexing cost roughly doubles.
+
+\input{tables/tab_settings.tex}
+
+\subsection{RQ2: The embedding model matters most}
+Moving from MiniLM to mE5-large raises Hit@200w from 48.8 to 80.5, a gap of 32 points, compared with at most 7 points between chunkers for a given model. mE5-large and BGE-M3 are clearly the strongest models for Urdu. Model size alone does not predict quality: Qwen3-Embedding-0.6B, the newest and slowest model, ranks fifth (61.4). This mirrors the English finding of \citet{qu2025semantic} that embedding quality dominates chunking choice.
+
+\subsection{RQ3: Urdu sentence splitting}
+\IfFileExists{tables/tab_splitter.tex}{\input{tables/tab_splitter.tex}}{}
+To isolate the effect of sentence splitting, we rebuild the test documents with an English-style splitter that breaks only after ``.'', ``?'' and ``!'', and evaluate fixed-size chunks of one and two such ``sentences'' with three embedding models. Because the splitter misses most Urdu boundaries, its units are long (143 words on average), and even its finest setting loses 21--25 points of Hit@200w against the Urdu-aware splitter (Table~\ref{tab:splitter}). Urdu-aware splitting is therefore a precondition for small chunks: it matters far more than the choice between chunker families.
+
+The ablation also shows that single-sentence chunks, which were not in our tuning grid, score even higher than the selected two- and three-sentence chunks (76.0--83.5 vs.\ 73.5--80.5 Hit@200w). Under a fixed word budget, finer chunks waste fewer words on irrelevant text. This strengthens our main conclusion that small fixed-size chunks are best for Urdu retrieval, although we did not test whether single sentences give the LLM enough context.
+
+\subsection{Answer generation}
+\label{sec:generation}
+\input{tables/tab_generation.tex}
+
+Table~\ref{tab:generation} shows that retrieval is essential: without context, all five LLMs score below 7 token F1 and below 9\% judge accuracy. The choice of chunker, however, barely changes answer quality. For every LLM, the four chunkers fall within 2.2 F1 points of each other (at most 1.4 for the three Qwen models). We test each of the three other chunkers against the best fixed-size chunker with paired bootstrap, for five LLMs and three metrics (token F1 and two judges). Only 4 of these 45 differences are significant, and they point in both directions, which is consistent with chance. The best chunker is still 3--7 F1 points below the gold paragraph, so retrieval errors, not chunk boundaries, limit end-to-end quality.
+
+The LLM matters far more than the chunker. The Qwen models answer Urdu questions much better than Phi-3.5-mini and Mistral-7B, which reach only 21--26\% judge accuracy even with the gold paragraph. Mistral's answers are often long sentences rather than short spans; its tokenizer also splits Urdu into many tokens, so some answers are cut off by the 32-token limit.
+
+Token F1 underestimates answer quality in Urdu. Reference answers and model answers often differ only by synonyms (\ur{معاشی} vs.\ \ur{اقتصادی}, ``economic''), inflection (\ur{ہان چینی} vs.\ \ur{ہان چینیوں}), or digit formatting (n2 vs.\ $n^2$). Even with the gold paragraph, Qwen2.5-7B reaches only 44.8 F1. On questions whose answer appears verbatim in our documents, it reaches 54.8 F1, compared with 24.9 when the answer came from a different translation. The LLM judges accept such paraphrases: with the gold paragraph, they rate 50.0\% (Qwen2.5-7B judge) and 57.4\% (Qwen3-4B judge) of Qwen2.5-7B's answers as correct. The two judges agree on 90.7\% of all 30,000 answers (Cohen's $\kappa=0.77$). The Qwen3-4B judge is more lenient (30.1\% vs.\ 25.9\% accepted), but both judges lead to the same conclusions about chunking.
+
+\section{Discussion and Recommendations}
+For Urdu RAG we recommend: (i) choose the embedding model first, since mE5-large or BGE-M3 give the largest gains; (ii) use small fixed-size chunks of one to three sentences, with a one-sentence overlap if the budget allows; (iii) split sentences on the Urdu full stop (U+06D4) rather than with English tools; and (iv) evaluate answers with a meaning-based judge rather than token overlap alone. Our results confirm the English conclusion of \citet{qu2025semantic} in a different script and language family, under natural rather than stitched documents, and with a metric that controls for chunk size.
+
+\section*{Limitations}
+Our documents come from machine-translated Wikipedia text in a single domain. Translation errors remain (one corrupted sentence among the 20 longest we inspected), and because SQuAD keeps only selected paragraphs, documents are near-natural rather than complete articles. For 33\% of test questions the answer was aligned across translations (30\% by sentence position, 2.8\% by similarity) rather than matched exactly. The sentence-splitter check was AI-assisted, not performed by a human annotator. We study sentence-level chunkers only, with dense retrieval and no reranking or hybrid lexical retrieval. Single-sentence chunks were evaluated only in the retrieval ablation, not in tuning or answer generation. Because of compute limits, we use LLMs of at most 8B parameters and 1,000 questions for generation. LLM judges can be biased: both judges are Qwen models, three of the five generators are from the same family, and the judges were not validated against human ratings. Mistral-7B's scores are depressed by the 32-token answer limit. CPU and GPU timings are not directly comparable, so we compare costs within each model only.
+
+\section*{Ethics Statement}
+We use publicly available data (UQA, derived from SQuAD 2.0 under CC BY-SA 4.0) and open-weight models. No personal data was collected. AI assistants were used for coding support, a data-quality check and writing assistance; all experimental results were produced by the released code.
+
+\bibliography{references}
+
+\end{document}

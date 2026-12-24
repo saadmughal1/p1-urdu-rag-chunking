@@ -1,0 +1,6 @@
+{"condition": "none", "embed": "bge-m3", "llm": "Qwen/Qwen2.5-3B-Instruct", "budget": 400, "n": 1000, "f1": 4.64, "em": 0.0, "contains": 0.6}
+{"condition": "oracle", "embed": "bge-m3", "llm": "Qwen/Qwen2.5-3B-Instruct", "budget": 400, "n": 1000, "f1": 29.92, "em": 10.7, "contains": 24.4}
+{"condition": "fixed(size=2,overlap=0)", "embed": "bge-m3", "llm": "Qwen/Qwen2.5-3B-Instruct", "budget": 400, "n": 1000, "f1": 24.31, "em": 8.4, "contains": 19.5}
+{"condition": "breakpoint(kind=percentile,value=50)", "embed": "bge-m3", "llm": "Qwen/Qwen2.5-3B-Instruct", "budget": 400, "n": 1000, "f1": 24.84, "em": 8.5, "contains": 19.5}
+{"condition": "clustering(lam=0.75,max_size=3)", "embed": "bge-m3", "llm": "Qwen/Qwen2.5-3B-Instruct", "budget": 400, "n": 1000, "f1": 23.61, "em": 7.7, "contains": 18.7}
+{"condition": "fixed(size=3,overlap=0)", "embed": "bge-m3", "llm": "Qwen/Qwen2.5-3B-Instruct", "budget": 400, "n": 1000, "f1": 24.38, "em": 8.0, "contains": 20.5}

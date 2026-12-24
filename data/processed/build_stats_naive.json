@@ -1,0 +1,13 @@
+{
+  "test_naive": {
+    "questions_total": 16824,
+    "evidence_exact": 7451,
+    "answerable_kept": 11146,
+    "evidence_aligned_index": 3672,
+    "unanswerable_skipped": 5655,
+    "evidence_aligned_similarity": 23,
+    "evidence_not_found": 23,
+    "articles": 35,
+    "sentences": 1276
+  }
+}

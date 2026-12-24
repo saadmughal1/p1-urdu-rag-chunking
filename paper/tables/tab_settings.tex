@@ -1,0 +1,16 @@
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+Model & Fixed & Breakpoint & Clustering \\
+\midrule
+MiniLM-L12 & 2s & perc 50 & $\lambda$=0, $\le$3s \\
+mE5-small & 3s+1 & perc 50 & $\lambda$=0.75, $\le$3s \\
+mE5-base & 2s & perc 50 & $\lambda$=0.75, $\le$3s \\
+mE5-large & 3s+1 & perc 50 & $\lambda$=0.75, $\le$3s \\
+BGE-M3 & 2s & perc 50 & $\lambda$=0.75, $\le$3s \\
+Qwen3-Emb-0.6B & 2s & perc 50 & $\lambda$=0, $\le$3s \\
+\bottomrule
+\end{tabular}}
+\caption{Settings selected on the tuning articles. ``3s+1'' = 3 sentences with 1-sentence overlap; ``perc 50'' = break at distances above the 50th percentile; $\lambda$ weights positional vs.\ semantic distance.}
+\label{tab:settings}
+\end{table}

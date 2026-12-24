@@ -1,0 +1,6 @@
+{"condition": "none", "embed": "bge-m3", "llm": "microsoft/Phi-3.5-mini-instruct", "budget": 400, "n": 1000, "f1": 3.63, "em": 0.0, "contains": 0.2}
+{"condition": "oracle", "embed": "bge-m3", "llm": "microsoft/Phi-3.5-mini-instruct", "budget": 400, "n": 1000, "f1": 23.74, "em": 10.6, "contains": 14.5}
+{"condition": "fixed(size=2,overlap=0)", "embed": "bge-m3", "llm": "microsoft/Phi-3.5-mini-instruct", "budget": 400, "n": 1000, "f1": 14.47, "em": 5.9, "contains": 9.1}
+{"condition": "breakpoint(kind=percentile,value=50)", "embed": "bge-m3", "llm": "microsoft/Phi-3.5-mini-instruct", "budget": 400, "n": 1000, "f1": 14.25, "em": 5.1, "contains": 8.5}
+{"condition": "clustering(lam=0.75,max_size=3)", "embed": "bge-m3", "llm": "microsoft/Phi-3.5-mini-instruct", "budget": 400, "n": 1000, "f1": 14.38, "em": 5.3, "contains": 8.0}
+{"condition": "fixed(size=3,overlap=0)", "embed": "bge-m3", "llm": "microsoft/Phi-3.5-mini-instruct", "budget": 400, "n": 1000, "f1": 16.42, "em": 7.3, "contains": 10.0}

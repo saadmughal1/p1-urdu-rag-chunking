@@ -1,0 +1,92 @@
+{
+ "minilm: fixed(size=2,overlap=0) - breakpoint(kind=percentile,value=50)": [
+  4.1,
+  3.18,
+  5.05
+ ],
+ "minilm: fixed(size=2,overlap=0) - clustering(lam=0.0,max_size=3)": [
+  2.16,
+  1.21,
+  3.21
+ ],
+ "minilm: fixed(size=2,overlap=0) - fixed(size=3,overlap=0)": [
+  6.68,
+  5.74,
+  7.58
+ ],
+ "e5-small: fixed(size=3,overlap=1) - breakpoint(kind=percentile,value=50)": [
+  5.66,
+  4.82,
+  6.53
+ ],
+ "e5-small: fixed(size=3,overlap=1) - clustering(lam=0.75,max_size=3)": [
+  3.34,
+  2.54,
+  4.15
+ ],
+ "e5-small: fixed(size=3,overlap=1) - fixed(size=3,overlap=0)": [
+  5.12,
+  4.36,
+  5.86
+ ],
+ "e5-base: fixed(size=2,overlap=0) - breakpoint(kind=percentile,value=50)": [
+  5.5,
+  4.61,
+  6.36
+ ],
+ "e5-base: fixed(size=2,overlap=0) - clustering(lam=0.75,max_size=3)": [
+  3.56,
+  2.75,
+  4.4
+ ],
+ "e5-base: fixed(size=2,overlap=0) - fixed(size=3,overlap=0)": [
+  5.24,
+  4.44,
+  6.07
+ ],
+ "e5-large: fixed(size=3,overlap=1) - breakpoint(kind=percentile,value=50)": [
+  5.64,
+  4.82,
+  6.47
+ ],
+ "e5-large: fixed(size=3,overlap=1) - clustering(lam=0.75,max_size=3)": [
+  3.36,
+  2.63,
+  4.1
+ ],
+ "e5-large: fixed(size=3,overlap=1) - fixed(size=3,overlap=0)": [
+  4.78,
+  4.11,
+  5.45
+ ],
+ "bge-m3: fixed(size=2,overlap=0) - breakpoint(kind=percentile,value=50)": [
+  7.09,
+  6.26,
+  7.95
+ ],
+ "bge-m3: fixed(size=2,overlap=0) - clustering(lam=0.75,max_size=3)": [
+  4.95,
+  4.16,
+  5.73
+ ],
+ "bge-m3: fixed(size=2,overlap=0) - fixed(size=3,overlap=0)": [
+  6.14,
+  5.33,
+  6.91
+ ],
+ "qwen3-0.6b: fixed(size=2,overlap=0) - breakpoint(kind=percentile,value=50)": [
+  6.5,
+  5.57,
+  7.52
+ ],
+ "qwen3-0.6b: fixed(size=2,overlap=0) - clustering(lam=0.0,max_size=3)": [
+  3.97,
+  3.03,
+  4.94
+ ],
+ "qwen3-0.6b: fixed(size=2,overlap=0) - fixed(size=3,overlap=0)": [
+  6.47,
+  5.62,
+  7.33
+ ]
+}

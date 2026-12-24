@@ -1,0 +1,17 @@
+\begin{table*}[t]\centering\small\resizebox{\textwidth}{!}{
+\begin{tabular}{l ccc c | ccc}
+\toprule
+ & \multicolumn{4}{c|}{Evidence Hit@200 words (\%) $\uparrow$} & \multicolumn{3}{c}{Evidence F1@5 (\%), base-paper metric} \\
+Embedding model & Fixed & Breakpoint & Clustering & Fixed-3 (default) & Fixed & Breakpoint & Clustering \\
+\midrule
+MiniLM-L12 (118M) & \textbf{48.8} & 44.7 & 46.6 & 42.1 & 18.8 & 18.3 & 19.1 \\
+mE5-small (118M) & \textbf{73.5} & 67.8 & 70.1 & 68.3 & 34.7 & 26.5 & 26.9 \\
+mE5-base (278M) & \textbf{75.0} & 69.5 & 71.5 & 69.8 & 27.0 & 26.6 & 27.4 \\
+mE5-large (560M) & \textbf{80.5} & 74.9 & 77.2 & 75.8 & 37.9 & 28.5 & 28.9 \\
+BGE-M3 (568M) & \textbf{80.0} & 72.9 & 75.0 & 73.8 & 28.3 & 28.2 & 28.3 \\
+Qwen3-Emb-0.6B & \textbf{61.4} & 55.1 & 57.6 & 54.9 & 22.4 & 22.9 & 22.5 \\
+\bottomrule
+\end{tabular}}
+\caption{Retrieval on the UQA test articles (35 documents, 11,116 questions). For each chunker family, the setting chosen on the separate tuning articles is shown. Best family per model in bold. Hit@200w: the evidence sentence lies within the first 200 words of retrieved text (budget-matched, so it is comparable across chunk sizes).}
+\label{tab:retrieval}
+\end{table*}

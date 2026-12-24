@@ -1,0 +1,13 @@
+# Python 3.12. Versions used for the GPU runs on Kaggle (all embedding models, generation, LLM judge).
+# Install PyTorch for your hardware first (CPU or CUDA): https://pytorch.org/get-started/locally/
+torch>=2.4
+transformers==4.57.1
+sentence-transformers==5.1.2
+accelerate>=1.0
+numpy>=2.0
+pandas>=2.2
+pyarrow>=17.0
+scikit-learn>=1.5
+scipy>=1.13
+# optional: only needed to launch the Kaggle GPU jobs
+kaggle>=1.6

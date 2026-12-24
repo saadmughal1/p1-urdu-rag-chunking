@@ -1,0 +1,6 @@
+{"condition": "none", "embed": "bge-m3", "llm": "mistralai/Mistral-7B-Instruct-v0.3", "budget": 400, "n": 1000, "f1": 3.32, "em": 0.0, "contains": 0.2}
+{"condition": "oracle", "embed": "bge-m3", "llm": "mistralai/Mistral-7B-Instruct-v0.3", "budget": 400, "n": 1000, "f1": 14.24, "em": 0.8, "contains": 15.9}
+{"condition": "fixed(size=2,overlap=0)", "embed": "bge-m3", "llm": "mistralai/Mistral-7B-Instruct-v0.3", "budget": 400, "n": 1000, "f1": 11.0, "em": 0.7, "contains": 12.0}
+{"condition": "breakpoint(kind=percentile,value=50)", "embed": "bge-m3", "llm": "mistralai/Mistral-7B-Instruct-v0.3", "budget": 400, "n": 1000, "f1": 11.03, "em": 0.6, "contains": 11.8}
+{"condition": "clustering(lam=0.75,max_size=3)", "embed": "bge-m3", "llm": "mistralai/Mistral-7B-Instruct-v0.3", "budget": 400, "n": 1000, "f1": 11.58, "em": 0.8, "contains": 11.9}
+{"condition": "fixed(size=3,overlap=0)", "embed": "bge-m3", "llm": "mistralai/Mistral-7B-Instruct-v0.3", "budget": 400, "n": 1000, "f1": 10.74, "em": 0.6, "contains": 11.4}

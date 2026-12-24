@@ -1,0 +1,22 @@
+[
+ {
+  "chunker": "fixed",
+  "size": 3,
+  "overlap": 1
+ },
+ {
+  "chunker": "breakpoint",
+  "kind": "percentile",
+  "value": 50
+ },
+ {
+  "chunker": "clustering",
+  "lam": 0.75,
+  "max_size": 3
+ },
+ {
+  "chunker": "fixed",
+  "size": 3,
+  "overlap": 0
+ }
+]

@@ -1,0 +1,40 @@
+# Python / environments
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (never commit)
+.env
+*.token
+access_token
+kaggle.json
+
+# Raw data: clone UQA yourself (see README)
+data/raw/
+
+# Large or temporary results (only results/final is kept)
+results/*
+!results/final/
+results/final/cache/
+
+# Kaggle build artefacts and downloads
+kaggle/build_*/
+kaggle/*.zip
+kaggle/upload/dataset/*.zip
+
+# LaTeX build output and generated arXiv copy
+arxiv/
+arxiv_upload.zip
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+notebooks/

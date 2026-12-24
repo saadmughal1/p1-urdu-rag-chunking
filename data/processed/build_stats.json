@@ -1,0 +1,24 @@
+{
+  "test": {
+    "questions_total": 16824,
+    "evidence_exact": 7451,
+    "answerable_kept": 11116,
+    "evidence_aligned_index": 3359,
+    "unanswerable_skipped": 5655,
+    "evidence_aligned_similarity": 306,
+    "evidence_not_found": 53,
+    "articles": 35,
+    "sentences": 6519
+  },
+  "tune": {
+    "questions_total": 7870,
+    "evidence_exact": 3505,
+    "answerable_kept": 4927,
+    "evidence_aligned_index": 1291,
+    "unanswerable_skipped": 2915,
+    "evidence_aligned_similarity": 131,
+    "evidence_not_found": 28,
+    "articles": 30,
+    "sentences": 5667
+  }
+}
