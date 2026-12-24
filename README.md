@@ -27,7 +27,7 @@ The processed documents and evidence labels are already included in `data/proces
 ```bash
 python src/make_tables.py results/final paper/tables          # rebuild every paper table from the stored results
 python src/evaluate.py --model minilm --split test \
-       --configs results/final/best_minilm.json --out results/check.jsonl   # rerun one model on CPU (a few minutes)
+       --configs results/final/best_minilm.json --out results/check.jsonl   # rerun one model on CPU (about 30 minutes on a laptop)
 ```
 
 The second command should reproduce `results/final/minilm_test.jsonl`. The large models need a GPU: run `kaggle/run_all.sh`, `kaggle/run2.sh` and `kaggle/run3.sh` on any CUDA machine, or on Kaggle via `kaggle/make_bundle.sh` and `kaggle/upload/`. Building the paper needs [Tectonic](https://tectonic-typesetting.github.io/) and the font Noto Naskh Arabic.
