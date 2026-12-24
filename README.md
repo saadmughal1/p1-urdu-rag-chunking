@@ -22,6 +22,16 @@ git clone https://github.com/sameearif/UQA data/raw/UQA
 
 The processed documents and evidence labels are already included in `data/processed/`, so the clone is only needed to rebuild them.
 
+### Quick check from a fresh clone
+
+```bash
+python src/make_tables.py results/final paper/tables          # rebuild every paper table from the stored results
+python src/evaluate.py --model minilm --split test \
+       --configs results/final/best_minilm.json --out results/check.jsonl   # rerun one model on CPU (a few minutes)
+```
+
+The second command should reproduce `results/final/minilm_test.jsonl`. The large models need a GPU: run `kaggle/run_all.sh`, `kaggle/run2.sh` and `kaggle/run3.sh` on any CUDA machine, or on Kaggle via `kaggle/make_bundle.sh` and `kaggle/upload/`. Building the paper needs [Tectonic](https://tectonic-typesetting.github.io/) and the font Noto Naskh Arabic.
+
 ## Pipeline
 
 | Step | Command | Output |
