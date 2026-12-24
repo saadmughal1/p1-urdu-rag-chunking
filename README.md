@@ -4,6 +4,8 @@ Code and data for the paper **"Is Semantic Chunking Worth It for Urdu? Revisitin
 
 We replicate and extend [Qu et al. (2025), *Is Semantic Chunking Worth the Computational Cost?*](https://aclanthology.org/2025.findings-naacl.114/) for Urdu. We compare fixed-size, breakpoint-based and clustering-based chunking on natural long Urdu documents built from [UQA](https://github.com/sameearif/UQA), across 6 multilingual embedding models and 5 open LLMs.
 
+📄 **Paper:** [paper.pdf](paper.pdf)
+
 **Main findings**
 - Small fixed-size chunks (1–3 sentences) beat both semantic chunkers for all 6 embedding models (by 2–5 points of Evidence Hit@200 words over the best semantic chunker, all significant). Semantic chunking roughly doubles indexing cost.
 - The embedding model matters far more than the chunker (up to 32 points).
@@ -59,7 +61,7 @@ Model keys for `--model`: `minilm`, `e5-small`, `e5-base`, `e5-large`, `bge-m3`,
 
 ## Results
 
-`results/final/` contains every result reported in the paper: retrieval scores for all settings, per-question hits, generated answers and both judges' verdicts. See `DATA_NOTES.md` and `RESULTS_NOTES.md` for data checks and notes.
+`results/final/` contains every result reported in the paper: retrieval scores for all settings, per-question hits, generated answers and both judges' verdicts. See `DATA_NOTES.md` for data checks and `human_check/` for the sentence-splitter check.
 
 ## Licence
 
