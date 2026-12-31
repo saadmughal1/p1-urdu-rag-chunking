@@ -15,6 +15,7 @@ We replicate and extend [Qu et al. (2025), *Is Semantic Chunking Worth the Compu
 ## Setup
 
 ```bash
+git clone https://github.com/saadmughal1/p1-urdu-rag-chunking.git && cd p1-urdu-rag-chunking
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt        # install the right PyTorch build for your machine first
 git clone https://github.com/sameearif/UQA data/raw/UQA
@@ -83,6 +84,7 @@ Code: MIT (see `LICENSE`). Data in `data/processed/` and `results/final/` is der
 @misc{mughal2026urduchunking,
   title  = {Is Semantic Chunking Worth It for {U}rdu? Revisiting Chunking Strategies for {U}rdu Retrieval-Augmented Generation},
   author = {Mughal, Saad},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://github.com/saadmughal1/p1-urdu-rag-chunking}
 }
 ```
